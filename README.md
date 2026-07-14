@@ -86,3 +86,13 @@ myproject/
 - The development database is `myproject/db.sqlite3`.
 - Keep `DEBUG=False`, use environment-based secrets, and configure `ALLOWED_HOSTS` before deploying to production.
 - Run the test suite with `python manage.py test` from the `myproject` directory.
+
+## Deploying to Vercel
+
+1. Import this repository into Vercel and set **Root Directory** to `myproject`.
+2. Create a managed PostgreSQL database and add its connection string as the `DATABASE_URL` environment variable.
+3. Add a long random `DJANGO_SECRET_KEY` environment variable.
+4. For a custom domain, add it to `DJANGO_ALLOWED_HOSTS` and add its HTTPS origin to `DJANGO_CSRF_TRUSTED_ORIGINS` (comma-separated values).
+5. Deploy, then run migrations against the production database using a one-off environment or CI job.
+
+Vercel automatically detects the Django project and serves static files. Do not use SQLite for production data: Vercel function storage is not persistent.
