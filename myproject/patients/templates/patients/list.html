@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Patients - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h1 class="mb-1"><i class="bi bi-people"></i> Patients Management</h1>
+                <p class="text-muted mb-0">Manage all patients in the hospital</p>
+            </div>
+            <a href="{% url 'patient_create' %}" class="btn btn-success btn-sm">
+                <i class="bi bi-plus-circle"></i> Add Patient
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Patient List</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Gender</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if patients %}
+                            {% for patient in patients %}
+                            <tr>
+                                <td><strong>{{ patient.name }}</strong></td>
+                                <td>{{ patient.email }}</td>
+                                <td>{{ patient.phone }}</td>
+                                <td>{{ patient.get_gender_display }}</td>
+                                <td>{{ patient.address }}</td>
+                                <td>
+                                    <a href="{% url 'patient_detail' patient.id %}" class="btn btn-info btn-sm" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{% url 'patient_update' patient.id %}" class="btn btn-warning btn-sm" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'patient_delete' patient.id %}" class="btn btn-danger btn-sm" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox"></i> No patients available yet.
+                                </td>
+                            </tr>
+                            {% endif %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

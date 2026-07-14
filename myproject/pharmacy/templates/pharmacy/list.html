@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Pharmacy - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h1 class="mb-1"><i class="bi bi-capsule"></i> Pharmacy Management</h1>
+                <p class="text-muted mb-0">Manage medicine inventory</p>
+            </div>
+            <a href="{% url 'medicine_create' %}" class="btn btn-success btn-sm">
+                <i class="bi bi-plus-circle"></i> Add Medicine
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Medicine Inventory</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Medicine Name</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Expiry Date</th>
+                                <th>Manufacturer</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if medicines %}
+                            {% for medicine in medicines %}
+                            <tr>
+                                <td><strong>{{ medicine.name }}</strong></td>
+                                <td>Rs. {{ medicine.price }}</td>
+                                <td>{{ medicine.stock }}</td>
+                                <td>{{ medicine.expiry_date|date:"M d, Y" }}</td>
+                                <td>{{ medicine.manufacturer }}</td>
+                                <td>
+                                    <a href="{% url 'medicine_detail' medicine.id %}" class="btn btn-info btn-sm" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{% url 'medicine_update' medicine.id %}" class="btn btn-warning btn-sm" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'medicine_delete' medicine.id %}" class="btn btn-danger btn-sm" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox"></i> No medicines available yet.
+                                </td>
+                            </tr>
+                            {% endif %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

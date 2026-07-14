@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Departments - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h1 class="mb-1"><i class="bi bi-building"></i> Departments Management</h1>
+                <p class="text-muted mb-0">Manage hospital departments</p>
+            </div>
+            <a href="{% url 'department_create' %}" class="btn btn-success btn-sm">
+                <i class="bi bi-plus-circle"></i> Add Department
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Department List</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Department Name</th>
+                                <th>Head of Department</th>
+                                <th>Phone</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if departments %}
+                            {% for department in departments %}
+                            <tr>
+                                <td><strong>{{ department.name }}</strong></td>
+                                <td>{{ department.head_of_department }}</td>
+                                <td>{{ department.phone }}</td>
+                                <td>{{ department.location }}</td>
+                                <td>
+                                    <a href="{% url 'department_detail' department.id %}" class="btn btn-info btn-sm" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{% url 'department_update' department.id %}" class="btn btn-warning btn-sm" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'department_delete' department.id %}" class="btn btn-danger btn-sm" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox"></i> No departments available yet.
+                                </td>
+                            </tr>
+                            {% endif %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
